@@ -1,0 +1,50 @@
+package com.bugtracker.dto;
+
+public class LoginResponse {
+    private String token;
+    private String username;
+    private String name;
+    private Long userId;
+
+    public LoginResponse() {
+    }
+
+    public LoginResponse(String token, String username, String name, Long userId) {
+        this.token = token;
+        this.username = username;
+        this.name = name;
+        this.userId = userId;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+}

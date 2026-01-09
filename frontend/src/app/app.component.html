@@ -1,0 +1,15 @@
+<div *ngIf="authService.isAuthenticated()">
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="navbar-brand">Bug Tracker</div>
+      <div class="navbar-links">
+        <a routerLink="/projects">Projects</a>
+        <span *ngIf="authService.getCurrentUser()">
+          Welcome, {{ authService.getCurrentUser()?.name }}
+        </span>
+        <a (click)="logout()" style="cursor: pointer;">Logout</a>
+      </div>
+    </div>
+  </nav>
+</div>
+<router-outlet></router-outlet>

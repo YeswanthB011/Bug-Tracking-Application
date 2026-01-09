@@ -1,0 +1,125 @@
+<div class="container" *ngIf="userStory">
+  <div class="header-section">
+    <div>
+      <h1>{{ userStory.title }}</h1>
+      <p class="story-description">{{ userStory.description || 'No description' }}</p>
+      <div class="story-meta">
+        <span class="badge badge-info">Story Points: {{ userStory.storyPoints }}</span>
+        <span class="badge" [ngClass]="{
+          'badge-info': userStory.status === 'NEW',
+          'badge-warning': userStory.status === 'IN_PROGRESS',
+          'badge-success': userStory.status === 'COMPLETED'
+        }">
+          {{ userStory.status }}
+        </span>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <button class="btn btn-secondary" (click)="showAssignForm = !showAssignForm">
+        {{ userStory.assignedToName ? 'Reassign' : 'Assign' }}
+      </button>
+      <button class="btn btn-secondary" *ngIf="userStory.assignedToName" (click)="unassignUserStory()">
+        Unassign
+      </button>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="showAssignForm">
+    <div class="card-header">Assign User Story</div>
+    <div class="form-group">
+      <label>Select User</label>
+      <select [(ngModel)]="selectedUserId" class="form-control">
+        <option [value]="null">-- Select User --</option>
+        <option *ngFor="let user of users" [value]="user.id">{{ user.name }} ({{ user.username }})</option>
+      </select>
+    </div>
+    <button class="btn btn-success" (click)="assignUserStory()" [disabled]="selectedUserId === null">Assign</button>
+  </div>
+
+  <div class="card" *ngIf="userStory.assignedToName">
+    <div class="card-header">Assigned To</div>
+    <p>{{ userStory.assignedToName }}</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Status</div>
+    <div class="status-buttons">
+      <button class="btn" [ngClass]="{'btn-primary': userStory.status === 'NEW'}" (click)="updateStatus('NEW')">New</button>
+      <button class="btn" [ngClass]="{'btn-primary': userStory.status === 'IN_PROGRESS'}" (click)="updateStatus('IN_PROGRESS')">In Progress</button>
+      <button class="btn" [ngClass]="{'btn-primary': userStory.status === 'COMPLETED'}" (click)="updateStatus('COMPLETED')">Completed</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      Defects
+      <button class="btn btn-primary" (click)="showDefectForm = !showDefectForm" style="float: right;">
+        {{ showDefectForm ? 'Cancel' : 'Log Defect' }}
+      </button>
+    </div>
+
+    <div *ngIf="showDefectForm" class="defect-form">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="newDefect.title" class="form-control" placeholder="Enter defect title" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="newDefect.description" class="form-control" rows="4" placeholder="Enter defect description"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Severity</label>
+        <select [(ngModel)]="newDefect.severity" class="form-control">
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+          <option value="CRITICAL">Critical</option>
+        </select>
+      </div>
+      <button class="btn btn-success" (click)="createDefect()">Log Defect</button>
+    </div>
+
+    <table class="table" *ngIf="defects.length > 0">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Reported By</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let defect of defects">
+          <td>{{ defect.title }}</td>
+          <td>{{ defect.description }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge-info': defect.severity === 'LOW',
+              'badge-warning': defect.severity === 'MEDIUM',
+              'badge-danger': defect.severity === 'HIGH' || defect.severity === 'CRITICAL'
+            }">
+              {{ defect.severity }}
+            </span>
+          </td>
+          <td>
+            <select [(ngModel)]="defect.status" (change)="updateDefectStatus(defect.id, defect.status)" class="form-control">
+              <option value="OPEN">Open</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="RESOLVED">Resolved</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+          </td>
+          <td>{{ defect.reportedByName }}</td>
+          <td>
+            <span class="badge badge-info">{{ defect.createdDate | date:'short' }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="defects.length === 0" class="empty-state">
+      <p>No defects found. Log a defect if you find any issues!</p>
+    </div>
+  </div>
+</div>

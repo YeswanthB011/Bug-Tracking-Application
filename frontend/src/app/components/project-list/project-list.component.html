@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Projects</h1>
+    <button class="btn btn-primary" (click)="showCreateForm = !showCreateForm">
+      {{ showCreateForm ? 'Cancel' : 'Create New Project' }}
+    </button>
+  </div>
+
+  <div class="card" *ngIf="showCreateForm">
+    <div class="card-header">Create New Project</div>
+    <div class="form-group">
+      <label>Project Name</label>
+      <input type="text" [(ngModel)]="newProject.name" class="form-control" placeholder="Enter project name" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea [(ngModel)]="newProject.description" class="form-control" rows="3" placeholder="Enter project description"></textarea>
+    </div>
+    <button class="btn btn-success" (click)="createProject()">Create Project</button>
+  </div>
+
+  <div class="projects-grid">
+    <div class="card project-card" *ngFor="let project of projects" (click)="viewProject(project.id)">
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.description || 'No description' }}</p>
+      <div class="project-meta">
+        <span>Created by: {{ project.createdByName }}</span>
+        <span>{{ project.createdDate | date:'short' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="projects.length === 0" class="empty-state">
+    <p>No projects found. Create your first project!</p>
+  </div>
+</div>
